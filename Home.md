@@ -50,4 +50,4 @@ response:
 
 ## About
 
-A collaboration by [小树工作室 (Little Tree Studio)](https://github.com/Little-Tree-Studio) and [SR思锐团队 (SRInternet Studio)](https://github.com/SRInternet-Studio).
+A collaboration by [Little Tree Studio](https://github.com/Little-Tree-Studio) and [SRInternet Studio](https://github.com/SRInternet-Studio).
