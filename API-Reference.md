@@ -81,6 +81,17 @@ validate(
 
 Validate an APICORE configuration file. Raises an exception on invalid input. Alias for `load()`.
 
+This function returns the parsed `Document`; it does not return `True` or `False`.
+
+### Example
+
+```python
+from apicore import validate
+
+doc = validate("config.api.toml", format="toml")
+print(doc.apicore_version)
+```
+
 ---
 
 ## Version Detection
@@ -105,3 +116,11 @@ Validate an APICORE configuration file. Raises an exception on invalid input. Al
 | `.json`   | `json`  |
 | `.yaml`, `.yml` | `yaml` |
 | `.toml`   | `toml`  |
+
+If the file suffix is unsupported and `format` is not provided, parsing raises `ValidationError`.
+
+## Exceptions
+
+- `ParseError` is raised for invalid JSON, YAML, or TOML syntax.
+- `ValidationError` is raised when the decoded document violates APICORE rules.
+- `APICoreError` is the shared base class if you want one catch-all branch.
