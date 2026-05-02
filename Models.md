@@ -54,6 +54,13 @@ All fields from `V1Document`, plus:
 | `text_secret`     | `bool`                        | `False`  | Mask input (string only)  |
 | `extra`           | `dict[str, Any]`              | `{}`     | Unrecognised v2 fields    |
 
+Notes:
+
+- `friendly_name` must be present for every parameter.
+- Enabled parameters require a non-empty `friendly_name`.
+- Disabled parameters may keep `friendly_name=""`.
+- Unknown v2-only parameter fields are preserved in `extra`.
+
 ---
 
 ## `ResponseConfig`
@@ -73,6 +80,11 @@ All fields from `V1Document`, plus:
 | `path`          | `str`                    | required | JSON path to image    |
 | `is_list`       | `bool`                   | `False`  | Multiple images       |
 | `is_base64`     | `bool`                   | `False`  | Base64-encoded        |
+
+Notes:
+
+- `path` must be non-empty when `content_type` is `URL`.
+- `path` may be empty when `content_type` is `BINARY`.
 
 ---
 
@@ -135,6 +147,8 @@ All fields from `V1Document`, plus:
 | `front`    | `bool`          | `False` | Whether to show in foreground        |
 | `count`    | `int \| None`   | `None` | Retry count (retry action)           |
 | `delay_ms` | `int \| None`   | `None` | Retry delay (retry action)           |
+
+Handler keys are usually HTTP status codes such as `200` or fallbacks such as `default`.
 
 ---
 
