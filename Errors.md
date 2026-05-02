@@ -31,6 +31,7 @@ from apicore.errors import ParseError
 - Malformed JSON syntax
 - Invalid YAML structure
 - TOML parsing errors
+- Declaring `format="json"`, `"yaml"`, or `"toml"` for content that does not match that syntax
 
 ## `ValidationError`
 
@@ -47,8 +48,12 @@ from apicore.errors import ValidationError
 - Invalid URL format
 - Type mismatches in parameters (e.g. non-integer `value` for `type: integer`)
 - Invalid `APICORE_version` value
+- Declared `APICORE_version` conflicting with a forced `version=` argument
 - v1 documents containing v2-only fields (`configs`, `handlers`)
 - Parameter reference `{{parameters.xxx}}` pointing to non-existent parameter
+- Enabled parameters with an empty `friendly_name`
+- Unsupported file suffix when format detection relies on the path
+- `response.image.path` missing for URL responses
 
 ## Usage Pattern
 
