@@ -8,7 +8,6 @@ High-performance APICORE parser and validator for APICORE v1 and v2.
 - [[CLI]]
 - [[Models]]
 - [[Errors]]
-- [[Changelog]]
 
 ## Installation
 
