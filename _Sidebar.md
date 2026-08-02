@@ -1,5 +1,10 @@
-- [[Home]]
-- [[API Reference]]
-- [[CLI]]
-- [[Models]]
-- [[Errors]]
+- [Home](Home)
+- [Getting Started](Getting-Started)
+- [Python API](Python-API)
+- [Data Models](Data-Models)
+- [Parsing and Validation](Parsing-and-Validation)
+- [Version Compatibility](Version-Compatibility)
+- [Repository Tools](Repository-Tools)
+- [Errors and Troubleshooting](Errors-and-Troubleshooting)
+- [Changelog](https://github.com/SRON-org/APICORE_Python/blob/main/CHANGELOG.md)
+- [APICORE 2 Specification](https://github.com/SRON-org/APICORE-2)
