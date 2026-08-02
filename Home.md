@@ -2,7 +2,7 @@
 
 APICORE Python is a typed parser and validator for APICORE 1.0, 2.0, and 2.1 configuration files. The published `APICORE_Python` package exposes the `apicore` Python library and supports JSON, YAML, and TOML input.
 
-Documents without `APICORE_version` are interpreted as the latest supported specification, currently APICORE 2.1.
+Documents without `APICORE_version` retain APICORE 2.0 semantics unless they contain fields or localized values that are specific to APICORE 2.1. This preserves legacy compatibility while allowing undeclared 2.1 documents to be recognized automatically.
 
 ## Scope
 
