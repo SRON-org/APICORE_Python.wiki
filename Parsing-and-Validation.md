@@ -1,4 +1,3 @@
-# Parsing And Validation
 
 ## Processing Pipeline
 
@@ -9,7 +8,7 @@
 
 ## Defaults
 
-- Missing `APICORE_version`: APICORE 2.1.
+- Missing `APICORE_version`: APICORE 2.0 unless a v2.1-only field or localized value is detected.
 - Missing parameter `enable`: `true`.
 - Missing parameter `required`: `true`.
 - Missing request body type: `json`.
@@ -20,9 +19,9 @@
 
 ## HTTP And URLs
 
-Methods must be uppercase and one of GET, POST, PUT, DELETE, HEAD, PATCH, or OPTIONS. URLs must be absolute HTTP or HTTPS URLs.
+Methods must be uppercase. APICORE 2.1 accepts GET, POST, PUT, DELETE, HEAD, PATCH, and OPTIONS. APICORE 1.0 and 2.0 retain the complete standard method set accepted by earlier package versions, including CONNECT and TRACE. URLs must be absolute HTTP or HTTPS URLs.
 
-APICORE 2.1 permits `{{parameters.name}}` interpolation in the root link path or query. Interpolation in the scheme, user information, hostname, or port is rejected. Referenced parameters must exist.
+APICORE 2.1 permits `{{parameters.name}}` interpolation in the root link path or query. Polling `check_link` values instead permit `{{response.name}}`, because those values come from the initial response. Mixing the two interpolation scopes is rejected. Interpolation in the scheme, user information, hostname, port, or fragment is rejected. Placeholders must use valid identifier names, and referenced root-link parameters must exist.
 
 ## Parameters
 
@@ -40,13 +39,13 @@ APICORE 2.1 UI fields accept a plain string or a non-empty language mapping. Loc
 
 ## Request Bodies And Polling
 
-APICORE 2.1 body types are `json`, `form-data`, `x-www-form-urlencoded`, and `raw`. Raw templates must be strings; other body templates must be mappings.
+APICORE 2.1 body types are `json`, `form-data`, `x-www-form-urlencoded`, and `raw`. The APICORE schema does not constrain `body_template` to an object: decoded mappings, arrays, strings, numbers, booleans, and null values are preserved as supplied.
 
 Polling requires positive interval and timeout values, an absolute check URL, status path, and success value. `failed_value` is optional.
 
 ## Handlers
 
-Handler keys must be `default` or HTTP status codes from 100 through 599. YAML integer keys are normalized to strings, and normalization collisions are rejected.
+APICORE 2.1 handler keys must be `default` or exactly three digits from 100 through 599; leading-zero forms such as `0200` are rejected. APICORE 2.0 retains its legacy digit-string behavior. YAML integer keys are normalized to strings, and normalization collisions are rejected.
 
 Actions enforce their companion fields: browser requires `link`, run requires `script`, retry requires count and delay, and message-producing actions require a message.
 
