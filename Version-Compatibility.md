@@ -1,5 +1,3 @@
-# Version Compatibility
-
 | Feature | 1.0 | 2.0 | 2.1 |
 |---|---:|---:|---:|
 | JSON, YAML, TOML decoding | Yes | Yes | Yes |
@@ -18,7 +16,9 @@
 
 ## Missing Version
 
-A document without `APICORE_version` uses the latest supported specification, currently 2.1. Use an exact `version=` argument when parsing an undeclared legacy document:
+A document without `APICORE_version` retains 2.0 semantics unless the parser finds a 2.1-only field or localized UI value. Recognized 2.1 features include metadata, language mappings, enum `options`, `show_if`, request body configuration, polling, and `response.media`.
+
+Use an exact `version=` argument when automatic detection is not appropriate:
 
 ```python
 legacy = load("legacy.api.json", version="2.0")
@@ -27,7 +27,7 @@ legacy = load("legacy.api.json", version="2.0")
 ## Family And Exact Selectors
 
 - `v1` selects the APICORE 1 family and defaults undeclared input to 1.0.
-- `v2` selects the APICORE 2 family and defaults undeclared input to the latest supported v2 version, 2.1.
+- `v2` selects the APICORE 2 family. Undeclared input uses the same feature-based 2.0/2.1 detection as the default parser behavior.
 - `1.0`, `2.0`, and `2.1` select exact versions.
 - `v2.1` is accepted as an alias for exact 2.1.
 
