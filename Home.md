@@ -1,70 +1,37 @@
 # APICORE Python
 
-High-performance APICORE parser and validator for APICORE v1 and v2.
+APICORE Python is a typed parser and validator for APICORE 1.0, 2.0, and 2.1 configuration files. The published `APICORE_Python` package exposes the `apicore` Python library and supports JSON, YAML, and TOML input.
 
-Version 2.0.0 is a full rewrite of the old 1.0.0 package line, while keeping full APICORE v1 support and adding native APICORE v2 support.
+Documents without `APICORE_version` are interpreted as the latest supported specification, currently APICORE 2.1.
 
-## Quick Links
+## Scope
 
-- [[API Reference]]
-- [[CLI]]
-- [[Models]]
-- [[Errors]]
+- Decode APICORE JSON, YAML, and TOML documents.
+- Validate version-specific fields and constraints.
+- Return frozen, typed dataclass models.
+- Preserve custom parameter fields in `Parameter.extra`.
+- Provide repository-only CLI and GUI validation tools.
 
-## Installation
+The library does not execute HTTP requests, polling operations, browser actions, or handler scripts. In particular, a `run` handler is data only and is never executed by this package.
 
-```bash
-uv add APICORE_Python
-```
+## Requirements
 
-or
+- Python 3.12 or newer
+- APICORE 1.0, 2.0, or 2.1
 
-```bash
-pip install APICORE_Python
-```
+## Navigation
 
-## Quick Start
+- [Getting Started](Getting-Started)
+- [Python API](Python-API)
+- [Data Models](Data-Models)
+- [Parsing and Validation](Parsing-and-Validation)
+- [Version Compatibility](Version-Compatibility)
+- [Repository Tools](Repository-Tools)
+- [Errors and Troubleshooting](Errors-and-Troubleshooting)
 
-```python
-from apicore import __version__, load, loads
+## Related Projects
 
-print(__version__)
-
-document = load("example.api.yaml")
-print(document.apicore_version)
-
-inline = loads("""
-friendly_name: Demo
-link: https://api.example.com/v2/generate
-func: POST
-parameters:
-	- name: api_key
-		type: string
-		friendly_name: API Key
-		value: ''
-response:
-	image:
-		content_type: URL
-		path: data.output.url
-""", format="yaml")
-
-validated = load("legacy.api.json", version="v1")
-print(validated.friendly_name)
-```
-
-## Tools
-
-- `apicore-validate` validates one file from the command line.
-- `apicore-gui` opens the desktop validator for batch inspection.
-- `load()`, `loads()`, and `validate()` all return typed `V1Document` or `V2Document` instances.
-
-## Validation Notes
-
-- If `APICORE_version` is omitted, parsing defaults to v2.
-- Forcing `version="v1"` or `version="v2"` conflicts with a declared document version and raises `ValidationError`.
-- Disabled parameters may use an empty `friendly_name`, but enabled parameters must still provide a non-empty label.
-- `response.image.path` may be empty for `BINARY`, but URL responses still require a non-empty path.
-
-## About
-
-A collaboration by [Little Tree Studio](https://github.com/Little-Tree-Studio) and [SRInternet Studio](https://github.com/SRInternet-Studio).
+- [APICORE](https://github.com/SRON-org/APICORE)
+- [APICORE-2 specification and schema](https://github.com/SRON-org/APICORE-2)
+- [APICORE Python repository](https://github.com/SRON-org/APICORE_Python)
+- [PyPI package](https://pypi.org/project/APICORE-Python/)
