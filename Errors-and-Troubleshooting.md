@@ -1,4 +1,3 @@
-# Errors And Troubleshooting
 
 ## Error Types
 
@@ -35,6 +34,14 @@ The document explicitly declares 1.0 or 2.0 but contains a v2.1-only field. Upda
 ### Unknown Parameter Reference
 
 A `{{parameters.name}}` template references a parameter that is not declared with that name.
+
+### Invalid URL Interpolation
+
+The APICORE 2.1 root `link` only accepts `{{parameters.name}}`; polling `check_link` only accepts `{{response.name}}`. Interpolation is limited to the URL path and query and cannot appear in the scheme, authority, or fragment. Placeholder names must be valid identifiers.
+
+### Invalid Handler Status
+
+APICORE 2.1 handler keys must be `default` or a three-digit status code from `100` through `599`. Do not add leading zeroes such as `0200`.
 
 ### Invalid Locale
 
