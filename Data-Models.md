@@ -1,5 +1,3 @@
-# Data Models
-
 All models use frozen, slotted dataclasses. Attribute assignment is blocked, but contained dictionaries and arbitrary values are not deeply immutable.
 
 ## Documents
@@ -66,7 +64,8 @@ The library never opens browser links or executes scripts. Applications must tre
 ## Type Aliases
 
 - `APICoreFamily`: `v1` or `v2`
-- `APICoreVersion`: `1.0`, `2.0`, or `2.1`
+- `APICoreVersion`: compatibility alias for the public family values `v1` or `v2`
+- `APICoreSpecVersion`: exact document specification version `1.0`, `2.0`, or `2.1`
 - `VersionSelector`: accepted API override values
 - `FormatName`: `json`, `yaml`, or `toml`
 - `I18nString`: plain string or locale-to-string mapping
