@@ -1,5 +1,3 @@
-# Getting Started
-
 ## Install
 
 With uv:
@@ -60,9 +58,11 @@ document = parse(
         },
     }
 )
+
+assert document.apicore_version == "2.0"
 ```
 
-`parse()` reads but does not modify the supplied mapping.
+`parse()` reads but does not modify the supplied mapping. This document has no version declaration or v2.1-only fields, so it retains APICORE 2.0 semantics. Undeclared documents containing features such as `response.media`, localized UI values, polling, or enum `options` are inferred as APICORE 2.1.
 
 ## Handle Errors
 
