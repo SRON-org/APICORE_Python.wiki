@@ -1,4 +1,3 @@
-# Python API
 
 ## `load`
 
@@ -73,11 +72,13 @@ Returns plain strings unchanged. For a language mapping, resolution uses the req
 
 - `v1`: APICORE 1 family
 - `1.0`: exact APICORE 1.0
-- `v2`: latest compatible APICORE 2 behavior for undeclared input; accepts declared 2.0 or 2.1
+- `v2`: APICORE 2 family; accepts declared 2.0 or 2.1 and applies feature-based detection to undeclared input
 - `2.0`: exact APICORE 2.0
 - `2.1` or `v2.1`: exact APICORE 2.1
 
-If neither the document nor the function call specifies a version, APICORE 2.1 is used.
+If neither the document nor the function call specifies a version, the parser retains APICORE 2.0 semantics unless it detects a v2.1-only field or localized UI value.
+
+`APICoreVersion` remains the compatibility type alias `Literal["v1", "v2"]`. Use `APICoreSpecVersion` when a type annotation must represent exact document versions `"1.0"`, `"2.0"`, and `"2.1"`.
 
 ## Exceptions
 
